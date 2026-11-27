@@ -99,7 +99,7 @@ already decrypted.
 
 ## Credits
 
-Found and written with the help of Claude (Anthropic's AI), tested on real hardware.
+Found and written with the help of Claude Opus 5.5 (Anthropic's AI), tested on real hardware.
 
 ## License
 
