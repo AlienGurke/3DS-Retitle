@@ -28,8 +28,8 @@ give it its own title ID, but this
 ["resulted in black screens after the "Nintendo 3DS" animation"](https://gbatemp.net/threads/release-pokemon-sigma-ruby-pokemon-omega-ruby-romhack.428316/),
 and Sigma Ruby is released with Omega Ruby's ID, replacing the original game.
 
-As far as I could find, there was no documented fix for this. Three things have to be
-changed; an emulator does not care about any of them, a real 3DS does:
+As far as I could find, there was no documented fix for this. The tool changes three
+things; the one that makes the difference on real hardware is the last:
 
 | What | Where | Why it matters |
 |---|---|---|
