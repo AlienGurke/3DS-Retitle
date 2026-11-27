@@ -12,8 +12,8 @@ file you install as usual (FBI, custom-install, …). Needs a 3DS with custom fi
 
 ## Why
 
-This started with *Pokémon Rascal Ruby*, a fan project based on the Omega Ruby mod
-*Pokémon Rising Ruby*. The goal was simple: have Rascal Ruby and the normal Omega Ruby side by
+This started with *Pokémon Rascal Ruby*, a German fan project based on the Omega Ruby mod
+*Pokémon Rising Ruby*, originally made for the German YouTuber Sephiron. The goal was simple: have Rascal Ruby and the normal Omega Ruby side by
 side on the HOME Menu, each with its own save. With a new title ID, the game ran fine in an
 emulator, but on a real 3DS it only showed the "Nintendo 3DS" logo and then a black screen.
 
@@ -68,7 +68,7 @@ pick one ID and keep it.
 
 On a New Nintendo 3DS XL with Luma3DS:
 
-- *Pokémon Rascal Ruby* (fan project based on Rising Ruby) – where it was found: own ID, next
+- *Pokémon Rascal Ruby* (German fan project based on Rising Ruby) – where it was found: own ID, next
   to Omega Ruby, existing save transferred
 - *Pokémon Sigma Ruby* – as a second check, on exactly the mod whose author could not get its
   own title ID to work: own ID, next to Omega Ruby and Rascal Ruby
