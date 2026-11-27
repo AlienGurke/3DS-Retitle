@@ -60,8 +60,19 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
    ```
    retitle3ds IN OUT --tid 000400000E11C600 [--name "Name on the HOME Menu"]
    ```
-   On Windows, use `retitle3ds.exe` from the [latest release](https://github.com/AlienGurke/3DS-Retitle/releases/latest)
-   in a command prompt, or run `python retitle3ds.py …` with Python 3.8+ (no extra packages).
+   **Windows, step by step:**
+   - download `retitle3ds.exe` from the [latest release](https://github.com/AlienGurke/3DS-Retitle/releases/latest)
+     and put it into the folder with your game file
+   - open that folder in Explorer, click into the address bar, type `cmd` and press Enter
+   - in the black window, type (with your own file names):
+     ```
+     retitle3ds.exe "My Mod.cia" "My Mod (ID 000400000E11C600).cia" --tid 000400000E11C600 --name "My Mod"
+     ```
+   - it takes a minute or two for a big game; `done:` means the new file is ready
+
+   Double-clicking the exe does nothing useful – it only opens and closes, because it needs the
+   file names. Instead of the exe you can run `python retitle3ds.py …` with Python 3.8+
+   (no extra packages).
    Some virus scanners flag executables built with PyInstaller by mistake; the Python script
    is the same program and can be read in full.
 4. Install `OUT` like any CIA. The game starts with an empty save; to keep playing an existing
