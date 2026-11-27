@@ -34,17 +34,20 @@ things; the one that makes the difference on real hardware is the last:
 | What | Where | Why it matters |
 |---|---|---|
 | Title ID | NCSD/NCCH header, exheader (jump ID, ACI program ID); TMD and ticket of a CIA | the obvious part |
-| "SD application" flag | exheader byte `0x0D`, bit 1 | Installed titles have it, a `.3ds` dumped from a game card does not. It is set so that a cartridge dump becomes a proper installed title (CIA converters do the same). On its own it did not fix the black screen. |
-| Unique ID in `static.crr` | RomFS `/.crr/static.crr`, body offset `0x340` | Games that load code modules (`.cro`, e.g. Pokémon X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon) register them through the system's RO service, which checks this ID against the running title. With a new title ID the check fails, module loading is refused, and the game spins forever waiting for it. |
+| "SD application" flag | exheader byte `0x0D`, bit 1 | Installed titles have it, a `.3ds` dumped from a game card does not. It is set so that a cartridge dump looks like an installed title. On its own it did not fix the black screen. |
+| Unique ID in `static.crr` | RomFS `/.crr/static.crr`, body offset `0x340` | Games that load code modules (`.cro`, e.g. Pokémon X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon) register them with the system's RO service using this file, which contains the original title's unique ID. **This is the fix:** with the new title ID written there, the game starts. |
 
-The last one was found with the Rosalina debugger: the main thread sat in an endless loop
-right after the call that registers `static.crr` failed.
+What we observed: with the title ID changed and the SD flag set, the Rosalina debugger showed the main thread
+of the game in an endless loop during startup, right after a call in its module setup had
+failed. After writing the new ID into `static.crr`, the game started normally. The likely
+explanation is that RO checks this ID against the running title; Azahar evidently does not,
+which is why the unchanged file runs there.
 
 `retitle3ds` makes all three changes, optionally sets the game's name (stored in its icon and
 shown on the HOME Menu, in the Activity Log, in Data Management, FBI, Checkpoint …), and
 recomputes every hash covering the changed bytes (exheader, ExeFS, all three RomFS IVFC
 levels, TMD content hash). Signatures are not redone, which is why custom firmware is needed
-(Luma3DS ignores them).
+(it worked with Luma3DS although the signature of the edited `static.crr` no longer matches).
 
 ## Usage
 
@@ -113,7 +116,7 @@ please open an issue with the game, the title ID you used and what happened.
 - **Other games may tie the title ID to more places.** This tool covers the three found in
   Omega Ruby. If a game still stays black, the Rosalina debugger (with GDB from devkitPro)
   shows where it hangs – please open an issue.
-- Tested with Luma3DS only (it does not check the signature of the edited `static.crr`).
+- Tested with Luma3DS only.
 
 ## Not included
 
