@@ -26,15 +26,15 @@ save. With a new title ID, the game ran fine in an emulator, but on a real 3DS i
 Others hit the same wall before. The author of the Omega Ruby mod *Pokémon Sigma Ruby* tried to
 give it its own title ID, but this
 ["resulted in black screens after the "Nintendo 3DS" animation"](https://gbatemp.net/threads/release-pokemon-sigma-ruby-pokemon-omega-ruby-romhack.428316/),
-so Sigma Ruby is released with Omega Ruby's ID and replaces the original game.
+and Sigma Ruby is released with Omega Ruby's ID, replacing the original game.
 
-As far as I could find, there was no documented fix for this. It turned out to be three
-separate things, each of which an emulator ignores but a real 3DS does not:
+As far as I could find, there was no documented fix for this. Three things have to be
+changed; an emulator does not care about any of them, a real 3DS does:
 
 | What | Where | Why it matters |
 |---|---|---|
 | Title ID | NCSD/NCCH header, exheader (jump ID, ACI program ID); TMD and ticket of a CIA | the obvious part |
-| "SD application" flag | exheader byte `0x0D`, bit 1 | A `.3ds` made from a game card does not have it. A CIA built from such a `.3ds` then behaves like a game card and hangs on a black screen on real hardware, **even with the original title ID**. |
+| "SD application" flag | exheader byte `0x0D`, bit 1 | Installed titles have it, a `.3ds` dumped from a game card does not. It is set so that a cartridge dump becomes a proper installed title (CIA converters do the same). On its own it did not fix the black screen. |
 | Unique ID in `static.crr` | RomFS `/.crr/static.crr`, body offset `0x340` | Games that load code modules (`.cro`, e.g. Pokémon X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon) register them through the system's RO service, which checks this ID against the running title. With a new title ID the check fails, module loading is refused, and the game spins forever waiting for it. |
 
 The last one was found with the Rosalina debugger: the main thread sat in an endless loop
