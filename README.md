@@ -84,9 +84,9 @@ please open an issue with the game, the title ID you used and what happened.
   For a mod that is usually what you want.
 - **Online features** are untested. The game still identifies itself to Nintendo's (or a
   replacement's) servers as the original game.
-- **Made for installing.** A retitled `.3ds` is meant to be turned into a CIA (e.g.
-  `makerom -ccitocia IN.3ds -ignoresign`), not to be played from a flashcart: the "SD
-  application" flag makes it stop behaving like a game card.
+- **`.3ds` output:** install it after turning it into a CIA
+  (`makerom -ccitocia OUT.3ds -ignoresign`), or play it directly in Azahar. It is not meant for
+  flashcarts – there nothing gets installed, so a separate title ID is not needed anyway.
 - **Other games may tie the title ID to more places.** This tool covers the three found in
   Omega Ruby. If a game still stays black, the Rosalina debugger (with GDB from devkitPro)
   shows where it hangs – please open an issue.
