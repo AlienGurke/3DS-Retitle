@@ -58,6 +58,8 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
    ```
    On Windows, take `retitle3ds.exe` from the latest build (Actions → newest run →
    *retitle3ds-windows*), or run `python retitle3ds.py …` with Python 3.8+ (no extra packages).
+   Some virus scanners flag executables built with PyInstaller by mistake; the Python script
+   is the same program and can be read in full.
 4. Install `OUT` like any CIA. The game starts with an empty save; to keep playing an existing
    save, copy it over with Checkpoint or GodMode9 (`Fix CMAC` afterwards).
 
@@ -76,10 +78,28 @@ On a New Nintendo 3DS XL with Luma3DS:
 Both are mods of the same game. Reports from other games (working or not) are very welcome –
 please open an issue with the game, the title ID you used and what happened.
 
+## Limits
+
+- **Updates and DLC** belong to the original title ID; the retitled game does not load them.
+  For a mod that is usually what you want.
+- **Online features** are untested. The game still identifies itself to Nintendo's (or a
+  replacement's) servers as the original game.
+- **Made for installing.** A retitled `.3ds` is meant to be turned into a CIA (e.g.
+  `makerom -ccitocia IN.3ds -ignoresign`), not to be played from a flashcart: the "SD
+  application" flag makes it stop behaving like a game card.
+- **Other games may tie the title ID to more places.** This tool covers the three found in
+  Omega Ruby. If a game still stays black, the Rosalina debugger (with GDB from devkitPro)
+  shows where it hangs – please open an issue.
+- Tested with Luma3DS only (it does not check the signature of the edited `static.crr`).
+
 ## Not included
 
 No game data and no decryption: the tool only works on files you provide and that are
 already decrypted.
+
+## Credits
+
+Found and written with the help of Claude (Anthropic's AI), tested on real hardware.
 
 ## License
 
