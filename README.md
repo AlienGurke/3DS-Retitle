@@ -7,6 +7,9 @@ Give a 3DS game or mod its own title ID, so it can be installed **next to the or
 retitle3ds "Pokemon Sigma Ruby.cia" "Pokemon Sigma Ruby (ID 000400000E11C600).cia" --tid 000400000E11C600 --name "Pokémon Sigma Ruby"
 ```
 
+The title ID here is only an example – pick your own (see [Usage](#usage)), and give every
+game or mod you retitle a different one.
+
 Works with decrypted `.cia` and `.3ds` files. The input is never changed; the result is a new
 file you install as usual (FBI, custom-install, …). Needs a 3DS with custom firmware (Luma3DS).
 
@@ -52,9 +55,11 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
 2. Pick a new title ID:
    - starts with `00040000` and ends in `00`, e.g. `000400000E11C600`
    - the middle part (unique ID, here `0E11C6`) must be between `00300` and `F7FFF`.
-     `F8000` and above is Nintendo's range for evaluation titles – stay below it.
+     `F8000` and above is listed as the range for evaluation titles
+     ([3dbrew](https://www.3dbrew.org/wiki/Titles)) – stay below it to be safe.
    - it must not be used by another title you have installed – otherwise installing replaces
-     that one. Retail games use small unique IDs (Omega Ruby is `011C4`), so IDs starting with
+     that one. This includes other mods you retitled: each one needs its own ID
+     (e.g. `0E11C400`, `0E11C600`, `0E11C800`, …). Retail games use small unique IDs (Omega Ruby is `011C4`), so IDs starting with
      `0E` are a safe choice.
 3. Run it:
    ```
