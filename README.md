@@ -12,12 +12,15 @@ file you install as usual (FBI, custom-install, …). Needs a 3DS with custom fi
 
 ## Why
 
-Changing the title ID of a game sounds like a header edit, but on real hardware the result
-often only shows the "Nintendo 3DS" logo and then a black screen, while the very same file
-runs fine in an emulator. The author of the Omega Ruby mod *Pokémon Sigma Ruby* ran into
-exactly this: building it with its own title ID
+This started with *Pokémon Rascal Ruby*, a fan project based on the Omega Ruby mod
+*Pokémon Rising Ruby*. The goal was simple: have Rascal Ruby and the normal Omega Ruby side by
+side on the HOME Menu, each with its own save. With a new title ID, the game ran fine in an
+emulator, but on a real 3DS it only showed the "Nintendo 3DS" logo and then a black screen.
+
+Others hit the same wall before. The author of the Omega Ruby mod *Pokémon Sigma Ruby* tried to
+give it its own title ID, but this
 ["resulted in black screens after the "Nintendo 3DS" animation"](https://gbatemp.net/threads/release-pokemon-sigma-ruby-pokemon-omega-ruby-romhack.428316/),
-so the mod is released with Omega Ruby's ID and replaces the original game.
+so Sigma Ruby is released with Omega Ruby's ID and replaces the original game.
 
 As far as I could find, there was no documented fix for this. It turned out to be three
 separate things, each of which an emulator ignores but a real 3DS does not:
@@ -65,8 +68,10 @@ pick one ID and keep it.
 
 On a New Nintendo 3DS XL with Luma3DS:
 
-- *Pokémon Rascal Ruby* (Omega Ruby mod) – own ID, next to Omega Ruby, save transferred
-- *Pokémon Sigma Ruby* (Omega Ruby mod) – own ID, next to Omega Ruby
+- *Pokémon Rascal Ruby* (fan project based on Rising Ruby) – where it was found: own ID, next
+  to Omega Ruby, existing save transferred
+- *Pokémon Sigma Ruby* – as a second check, on exactly the mod whose author could not get its
+  own title ID to work: own ID, next to Omega Ruby and Rascal Ruby
 
 Both are mods of the same game. Reports from other games (working or not) are very welcome –
 please open an issue with the game, the title ID you used and what happened.
