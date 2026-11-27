@@ -10,11 +10,15 @@ retitle3ds "Pokemon Sigma Ruby.cia" "Pokemon Sigma Ruby (ID 000400000E11C600).ci
 Works with decrypted `.cia` and `.3ds` files. The input is never changed; the result is a new
 file you install as usual (FBI, custom-install, …). Needs a 3DS with custom firmware (Luma3DS).
 
+**Download:** [latest release](https://github.com/AlienGurke/3DS-Retitle/releases/latest) –
+`retitle3ds.exe` for Windows, or `retitle3ds.py` for any system with Python 3.8+.
+
 ## Why
 
 This started with *Pokémon Rascal Ruby*, a German fan project based on the Omega Ruby mod
-*Pokémon Rising Ruby*, originally made for the German YouTuber Sephiron. The goal was simple: have Rascal Ruby and the normal Omega Ruby side by
-side on the HOME Menu, each with its own save. With a new title ID, the game ran fine in an
+*Pokémon Rising Ruby*, originally made for the German YouTuber Sephiron. The goal was simple:
+have Rascal Ruby and the normal Omega Ruby side by side on the HOME Menu, each with its own
+save. With a new title ID, the game ran fine in an
 emulator, but on a real 3DS it only showed the "Nintendo 3DS" logo and then a black screen.
 
 Others hit the same wall before. The author of the Omega Ruby mod *Pokémon Sigma Ruby* tried to
@@ -56,8 +60,8 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
    ```
    retitle3ds IN OUT --tid 000400000E11C600 [--name "Name on the HOME Menu"]
    ```
-   On Windows, take `retitle3ds.exe` from the latest build (Actions → newest run →
-   *retitle3ds-windows*), or run `python retitle3ds.py …` with Python 3.8+ (no extra packages).
+   On Windows, use `retitle3ds.exe` from the [latest release](https://github.com/AlienGurke/3DS-Retitle/releases/latest)
+   in a command prompt, or run `python retitle3ds.py …` with Python 3.8+ (no extra packages).
    Some virus scanners flag executables built with PyInstaller by mistake; the Python script
    is the same program and can be read in full.
 4. Install `OUT` like any CIA. The game starts with an empty save; to keep playing an existing
