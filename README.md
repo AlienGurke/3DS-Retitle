@@ -18,8 +18,7 @@ file you install as usual (FBI, custom-install, …). Needs a 3DS with custom fi
 This started with *Pokémon Rascal Ruby*, a German fan project based on the Omega Ruby mod
 *Pokémon Rising Ruby*, originally made for the German YouTuber Sephiron. The goal was simple:
 have Rascal Ruby and the normal Omega Ruby side by side on the HOME Menu, each with its own
-save. With a new title ID, the game ran fine in an
-emulator, but on a real 3DS it only showed the "Nintendo 3DS" logo and then a black screen.
+save. With a new title ID, the game ran fine in an emulator, but on a real 3DS it only showed the "Nintendo 3DS" logo and then a black screen.
 
 Others hit the same wall before. The author of the Omega Ruby mod *Pokémon Sigma Ruby* tried to
 give it its own title ID, but this
@@ -47,12 +46,13 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
 
 1. Get a **decrypted** `.cia` or `.3ds` of your game or mod. To decrypt your own game, use
    GodMode9 (`CIA image options… → Decrypt file`, or on a game card `Build CIA from file`).
-   If a mod comes as a patch (xdelta etc.), apply it first, as its author describes.
+   If a mod comes as a patch (xdelta etc.), apply it first, as its author describes. If the
+   patch fails with "checksum mismatch", it was made for a different form of the game file –
+   e.g. the Sigma Ruby patch expects a decrypted CIA that still contains the electronic manual.
 2. Pick a new title ID:
    - starts with `00040000` and ends in `00`, e.g. `000400000E11C600`
    - the middle part (unique ID, here `0E11C6`) must be between `00300` and `F7FFF`.
-     `F8000` and above is Nintendo's range for evaluation titles; titles there did not start
-     in our tests.
+     `F8000` and above is Nintendo's range for evaluation titles – stay below it.
    - it must not be used by another title you have installed – otherwise installing replaces
      that one. Retail games use small unique IDs (Omega Ruby is `011C4`), so IDs starting with
      `0E` are a safe choice.
@@ -75,8 +75,10 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
    (no extra packages).
    Some virus scanners flag executables built with PyInstaller by mistake; the Python script
    is the same program and can be read in full.
-4. Install `OUT` like any CIA. The game starts with an empty save; to keep playing an existing
-   save, copy it over with Checkpoint or GodMode9 (`Fix CMAC` afterwards).
+4. Install `OUT` like any CIA. The game starts with an empty save. To keep playing an existing
+   save, start the game once so it creates its save, then copy the old one over with Checkpoint
+   (back up the old title, put the backup into the new title's folder, restore) or with
+   GodMode9 (copy `00000001.sav` between the titles' `data` folders, then `Fix CMAC`).
 
 Changing the title ID again later makes it a different title with its own (empty) save –
 pick one ID and keep it.
@@ -114,7 +116,8 @@ already decrypted.
 
 ## Credits
 
-Found and written with the help of Claude Opus 5.5 (Anthropic's AI), tested on real hardware.
+Found and written by AlienGurke with the help of Claude Opus 5.5 (Anthropic's AI), tested on
+real hardware. Thanks to the makers of Rising Ruby, Rascal Ruby and Sigma Ruby.
 
 ## License
 
