@@ -40,7 +40,8 @@ separate things, each of which an emulator ignores but a real 3DS does not:
 The last one was found with the Rosalina debugger: the main thread sat in an endless loop
 right after the call that registers `static.crr` failed.
 
-`retitle3ds` makes all three changes, optionally sets the name shown on the HOME Menu, and
+`retitle3ds` makes all three changes, optionally sets the game's name (stored in its icon and
+shown on the HOME Menu, in the Activity Log, in Data Management, FBI, Checkpoint …), and
 recomputes every hash covering the changed bytes (exheader, ExeFS, all three RomFS IVFC
 levels, TMD content hash). Signatures are not redone, which is why custom firmware is needed
 (Luma3DS ignores them).
@@ -63,7 +64,7 @@ levels, TMD content hash). Signatures are not redone, which is why custom firmwa
      `0E` are a safe choice.
 3. Run it:
    ```
-   retitle3ds IN OUT --tid 000400000E11C600 [--name "Name on the HOME Menu"]
+   retitle3ds IN OUT --tid 000400000E11C600 [--name "Game name"]
    ```
    **Windows, step by step:**
    - download `retitle3ds.exe` from the [latest release](https://github.com/AlienGurke/3DS-Retitle/releases/latest)

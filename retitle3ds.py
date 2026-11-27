@@ -9,7 +9,8 @@ What it changes (everything else stays byte for byte):
   3. the unique ID in the RomFS file /.crr/static.crr (body, offset 0x340) - the system's RO
      service only loads the game's code modules (CRO) when it matches the running title;
      games with CROs (e.g. Pokemon X/Y/ORAS/SM/USUM) hang on a black screen otherwise
-  4. optionally the name in the icon (SMDH)
+  4. optionally the game's name in its icon (SMDH) - shown on the HOME Menu, in the Activity
+     Log, Data Management, FBI, Checkpoint, ...
 and recomputes every hash that covers these bytes (exheader, ExeFS, RomFS IVFC levels,
 TMD content hash). Signatures are not redone: needs a 3DS with custom firmware (Luma).
 
@@ -291,7 +292,7 @@ def main():
     ap.add_argument("input")
     ap.add_argument("output")
     ap.add_argument("--tid", required=True, help="new title ID, 16 hex digits, e.g. 000400000E11C400")
-    ap.add_argument("--name", help="name shown on the HOME Menu")
+    ap.add_argument("--name", help="the game's name in its icon (HOME Menu, Activity Log, FBI, ...)")
     a = ap.parse_args()
     new = int(a.tid, 16)
     if new >> 32 != 0x00040000:
