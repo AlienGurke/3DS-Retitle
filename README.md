@@ -38,8 +38,8 @@ things; the one that makes the difference on real hardware is the last:
 | Unique ID in `static.crr` | RomFS `/.crr/static.crr`, body offset `0x340` | Games that load code modules (`.cro`, e.g. Pokémon X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon) register them with the system's RO service using this file, which contains the original title's unique ID. **This is the fix:** with the new title ID written there, the game starts. |
 
 What we observed: with the title ID changed and the SD flag set, the Rosalina debugger showed the main thread
-of the game in an endless loop during startup, right after a call in its module setup had
-failed. After writing the new ID into `static.crr`, the game started normally. The likely
+of the game in an endless loop during startup, right after one of its initialization calls
+had failed. After writing the new ID into `static.crr`, the game started normally. The likely
 explanation is that RO checks this ID against the running title; Azahar evidently does not,
 which is why the unchanged file runs there.
 
