@@ -1,0 +1,81 @@
+# 3DS-Retitle
+
+Give a 3DS game or mod its own title ID, so it can be installed **next to the original**
+(e.g. a Pokémon Omega Ruby mod next to Omega Ruby itself, both on the same HOME Menu).
+
+```
+retitle3ds "Pokemon Sigma Ruby.cia" "Pokemon Sigma Ruby (ID 000400000E11C600).cia" --tid 000400000E11C600 --name "Pokémon Sigma Ruby"
+```
+
+Works with decrypted `.cia` and `.3ds` files. The input is never changed; the result is a new
+file you install as usual (FBI, custom-install, …). Needs a 3DS with custom firmware (Luma3DS).
+
+## Why
+
+Changing the title ID of a game sounds like a header edit, but on real hardware the result
+often only shows the "Nintendo 3DS" logo and then a black screen, while the very same file
+runs fine in an emulator. The author of the Omega Ruby mod *Pokémon Sigma Ruby* ran into
+exactly this: building it with its own title ID
+["resulted in black screens after the "Nintendo 3DS" animation"](https://gbatemp.net/threads/release-pokemon-sigma-ruby-pokemon-omega-ruby-romhack.428316/),
+so the mod is released with Omega Ruby's ID and replaces the original game.
+
+As far as I could find, there was no documented fix for this. It turned out to be three
+separate things, each of which an emulator ignores but a real 3DS does not:
+
+| What | Where | Why it matters |
+|---|---|---|
+| Title ID | NCSD/NCCH header, exheader (jump ID, ACI program ID); TMD and ticket of a CIA | the obvious part |
+| "SD application" flag | exheader byte `0x0D`, bit 1 | A `.3ds` made from a game card does not have it. A CIA built from such a `.3ds` then behaves like a game card and hangs on a black screen on real hardware, **even with the original title ID**. |
+| Unique ID in `static.crr` | RomFS `/.crr/static.crr`, body offset `0x340` | Games that load code modules (`.cro`, e.g. Pokémon X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon) register them through the system's RO service, which checks this ID against the running title. With a new title ID the check fails, module loading is refused, and the game spins forever waiting for it. |
+
+The last one was found with the Rosalina debugger: the main thread sat in an endless loop
+right after the call that registers `static.crr` failed.
+
+`retitle3ds` makes all three changes, optionally sets the name shown on the HOME Menu, and
+recomputes every hash covering the changed bytes (exheader, ExeFS, all three RomFS IVFC
+levels, TMD content hash). Signatures are not redone, which is why custom firmware is needed
+(Luma3DS ignores them).
+
+## Usage
+
+1. Get a **decrypted** `.cia` or `.3ds` of your game or mod. To decrypt your own game, use
+   GodMode9 (`CIA image options… → Decrypt file`, or on a game card `Build CIA from file`).
+   If a mod comes as a patch (xdelta etc.), apply it first, as its author describes.
+2. Pick a new title ID:
+   - starts with `00040000` and ends in `00`, e.g. `000400000E11C600`
+   - the middle part (unique ID, here `0E11C6`) must be between `00300` and `F7FFF`.
+     `F8000` and above is Nintendo's range for evaluation titles; titles there did not start
+     in our tests.
+   - it must not be used by another title you have installed – otherwise installing replaces
+     that one. Retail games use small unique IDs (Omega Ruby is `011C4`), so IDs starting with
+     `0E` are a safe choice.
+3. Run it:
+   ```
+   retitle3ds IN OUT --tid 000400000E11C600 [--name "Name on the HOME Menu"]
+   ```
+   On Windows, take `retitle3ds.exe` from the latest build (Actions → newest run →
+   *retitle3ds-windows*), or run `python retitle3ds.py …` with Python 3.8+ (no extra packages).
+4. Install `OUT` like any CIA. The game starts with an empty save; to keep playing an existing
+   save, copy it over with Checkpoint or GodMode9 (`Fix CMAC` afterwards).
+
+Changing the title ID again later makes it a different title with its own (empty) save –
+pick one ID and keep it.
+
+## Tested
+
+On a New Nintendo 3DS XL with Luma3DS:
+
+- *Pokémon Rascal Ruby* (Omega Ruby mod) – own ID, next to Omega Ruby, save transferred
+- *Pokémon Sigma Ruby* (Omega Ruby mod) – own ID, next to Omega Ruby
+
+Both are mods of the same game. Reports from other games (working or not) are very welcome –
+please open an issue with the game, the title ID you used and what happened.
+
+## Not included
+
+No game data and no decryption: the tool only works on files you provide and that are
+already decrypted.
+
+## License
+
+GPL-3.0
