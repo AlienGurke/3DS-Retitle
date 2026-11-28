@@ -97,7 +97,8 @@ pick one ID and keep it.
 On a New Nintendo 3DS XL with Luma3DS:
 
 - *Pokémon Rascal Ruby* (German-language fan project based on Rising Ruby) – where it was found: own ID, next
-  to Omega Ruby, existing save transferred
+  to Omega Ruby; an existing save (from the game under its original ID) restored with Checkpoint
+  loads and plays on from where it was saved
 - *Pokémon Sigma Ruby* – as a second check, on exactly the mod whose author could not get its
   own title ID to work: own ID, next to Omega Ruby and Rascal Ruby
 
