@@ -302,17 +302,21 @@ def main():
         die("unique ID %05X: must be between 00300 and F7FFF and the ID must end in 00" % uid)
     if os.path.abspath(a.input) == os.path.abspath(a.output):
         die("output must be a new file")
+    if os.path.exists(a.output):
+        die("%s exists already - choose another name or delete it first" % a.output)
     with open(a.input, "rb") as f:
         magic = f.read(0x104)[0x100:0x104]
     print("copying...")
-    shutil.copyfile(a.input, a.output)
     try:
+        shutil.copyfile(a.input, a.output)
         if magic == b"NCSD":
             do_3ds(a.output, new, a.name)
         else:
             do_cia(a.output, new, a.name)
-    except SystemExit:
-        os.remove(a.output)
+    except BaseException:
+        # (never leave a half-made file behind, whatever went wrong)
+        if os.path.exists(a.output):
+            os.remove(a.output)
         raise
     print("done:", a.output)
 
